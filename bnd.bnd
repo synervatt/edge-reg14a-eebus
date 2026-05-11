@@ -1,0 +1,25 @@
+Bundle-Name: Edge EEBUS Adapter Bundle (Synervatt)
+Bundle-SymbolicName: io.synervatt.edge.controller.reg14a.eebus
+Bundle-Vendor: Terabyte GmbH
+Bundle-Copyright: Terabyte GmbH, 2026
+Bundle-License: https://www.gnu.org/licenses/agpl-3.0.html;description="AGPL-3.0-only"
+Bundle-Version: 0.1.0.${tstamp}
+
+# SPDX-License-Identifier: AGPL-3.0-only
+
+# Phase 0: Skeleton. Keine Export-Packages, keine Implementations-Klassen.
+# Implementation folgt in Phase 2 (ADR-EEBUS-003 §3.1).
+Export-Package:
+
+Private-Package: \
+	io.synervatt.edge.controller.reg14a.eebus
+
+# Build-Path wird in Phase 2 vervollständigt:
+# - io.synervatt.edge.controller.reg14a.api (EPL-2.0, neue Provider-Side-API)
+# - jEEBus.SHIP, jEEBus.SPINE (AGPL-3.0, Fraunhofer ISE)
+# - io.openems.common, io.openems.edge.common (für OSGi-Service-Annotations)
+-buildpath: \
+	${buildpath}
+
+-testpath: \
+	${testpath}

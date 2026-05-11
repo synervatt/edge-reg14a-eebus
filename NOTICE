@@ -1,0 +1,51 @@
+Synervatt — Edge EEBUS Adapter Bundle
+======================================
+
+Copyright (C) 2026 Terabyte GmbH
+
+Dieses Software-Bundle wird unter der GNU Affero General Public License
+v3.0 (AGPL-3.0) veröffentlicht. Den vollständigen Lizenztext finden Sie
+in der LICENSE-Datei.
+
+"Synervatt" ist eine eingetragene Marke. Inhaber der Marke und Copyright-
+Inhaber dieses Bundles ist die Terabyte GmbH (Deutschland), gegründet
+zum Zweck der Vermarktung der Synervatt-Plattform im deutschen Markt
+(EEBUS, §14a EnWG).
+
+
+Architektur-Bezug
+-----------------
+Dieses Bundle ist der AGPL-3.0-Adapter im Information-Hiding-Pattern
+gemäß ADR-EEBUS-003. Es konsumiert die OpenMUC jEEBus.SHIP- und
+jEEBus.SPINE-Bibliotheken (AGPL-3.0, Fraunhofer ISE) und registriert
+sich als LimitProvider-OSGi-Service.
+
+Die abstrakte API (LimitProvider, LimitOutcome, ProviderState,
+LimitReason) und die §14a-Geschäftslogik liegen in separaten Bundles
+unter EPL-2.0 (io.synervatt.edge.controller.reg14a.api und
+io.synervatt.edge.controller.reg14a.m1) und sind nicht Teil dieser
+AGPL-3.0-Distribution.
+
+
+Network-User-Disclosure (AGPL §13)
+----------------------------------
+Dieses Bundle stellt keine eigene Netzwerk-Schnittstelle nach außen
+bereit. Es kommuniziert intern über OSGi-Service-Registry mit dem
+§14a-Bundle (EPL-2.0) und über SHIP/SPINE mit dem Smart-Meter-Gateway.
+
+Der AGPL §13-Disclosure-Hinweis (Verweis auf den Source Code dieses
+Bundles und Link zu dieser Repository) ist über das Synervatt-Edge-
+Frontend (Bundle 3 / Synervatt-Distribution) für Endnutzer erreichbar.
+
+
+Upstream-only-Strategie
+-----------------------
+Bugfixes und Erweiterungen an jEEBus.SHIP / jEEBus.SPINE werden
+ausschließlich als Upstream-PR an Fraunhofer ISE eingebracht. Dieses
+Repo enthält keine privaten Forks der jEEBus-Bibliotheken.
+
+
+Kontakt
+-------
+Terabyte GmbH
+thomas.quien@terabyte-gmbh.de

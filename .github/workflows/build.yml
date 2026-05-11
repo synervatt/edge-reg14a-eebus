@@ -1,0 +1,40 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  license-headers:
+    name: SPDX Lizenz-Header-Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prüfe SPDX-Header in allen .java-Files
+        run: |
+          set -e
+          missing=0
+          for f in $(find src -name '*.java' 2>/dev/null); do
+            if ! head -5 "$f" | grep -q "SPDX-License-Identifier: AGPL-3.0-only"; then
+              echo "MISSING SPDX header: $f"
+              missing=1
+            fi
+          done
+          exit $missing
+
+      - name: Prüfe NOTICE existiert
+        run: test -f NOTICE
+      - name: Prüfe LICENSE existiert
+        run: test -f LICENSE
+      - name: Prüfe AGPL-3.0 in LICENSE
+        run: head -3 LICENSE | grep -qi "affero general public"
+
+  build-placeholder:
+    name: Build-Placeholder (Phase 0)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Phase-0-Hinweis
+        run: echo "Phase 0 ist Scaffold. Build folgt in Phase 2 (siehe ADR-EEBUS-003)."
