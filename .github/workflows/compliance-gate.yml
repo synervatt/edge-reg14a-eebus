@@ -1,0 +1,36 @@
+name: compliance-gate
+
+# ADR-COMPLIANCE-GATE-001 / SYN-30 — Compliance-by-Design-Gate.
+# Enforcement: BLOCKING (aktiviert 2026-07-21 per Founder-GO). Wirkt merge-blockend
+# nur mit Branch-Protection Required-Check "compliance-gate" (Repo-Setting).
+
+on:
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compliance-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compliance-gate:
+    name: compliance-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+
+      - name: Install pyyaml
+        run: python3 -m pip install --quiet pyyaml
+
+      - name: Run compliance-gate check
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: python3 scripts/compliance_gate_check.py
